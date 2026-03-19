@@ -1,0 +1,15 @@
+[Unit]
+Description=Ridges.AI Leaderboard Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=hyperwaifu
+WorkingDirectory=/home/hyperwaifu/projects/ridges-analyzer
+ExecStart=/home/hyperwaifu/projects/ridges-analyzer/.venv/bin/python3 monitor.py --once
+EnvironmentFile=/home/hyperwaifu/projects/ridges-analyzer/.env
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=Ridges.AI Telegram Monitor Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hyperwaifu
+WorkingDirectory=/home/hyperwaifu/projects/ridges-analyzer
+ExecStart=/home/hyperwaifu/projects/ridges-analyzer/.venv/bin/python3 monitor_bot.py
+EnvironmentFile=/home/hyperwaifu/projects/ridges-analyzer/.env
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
